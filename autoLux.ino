@@ -4,8 +4,9 @@ const int PIR = 2;    // Digital pin 2
 const int lampe = 3;  // Digital pin 3
 
 // Const variabels
-int lightLowVal = 500; // Threshold for "low light"
-int lampeDelay = 5000; // Delay in ms hvor lampen er tændt
+const int lightLowVal = 500; // Threshold for "low light"
+const int lampeDelay = 5000; // Delay in ms hvor lampen er tændt
+const int cycleDelay = 1000 // Delay in ms, ventetid for den genprøver hvis der ikke er et meneske
 
 // Non const variabels
 int lightVal = 0; 
@@ -17,23 +18,31 @@ void setup() { // Kørere en gang
   pinMode(lampe,OUTPUT);
 }
 
-void loop() { // Kørere i loop
-  delay(100); // 100 ms
-
+void loop() 
+{ // Kørere i loop
   lightVal = analogRead(LDR); // Læs data fra LDR og skriv det ned i lightVal
-  baevegelseBool = digitalRead(PIR); // Læs PIR og skriv det i 
 
-  if (baevegelseBool == 1 && lightVal < lightLowVal)
+  if (lightVal < lightLowVal) // er lys lavere end lightLowVal
   {
-    digitalWrite(lampe,HIGH); // Turn on LED
-    delay(lampeDelay);
+    baevegelseBool = digitalRead(PIR); // Læs PIR og skriv det i baevegelseBool
+
+    if (baevegelseBool = 1) // er der et meneske
+    {
+      digitalWrite(lampe,HIGH); // Turn on LED
+      delay(lampeDelay);
+      digitalWrite(lampe,LOW); // Turn off LED
+    }
+    else
+    {
+      delay(cycleDelay);
+    }
   }
   else 
   {
-    digitalWrite(lampe,LOW); // Turn off LED
+    delay(cycleDelay);
   }
-}
 
+}
 
 /*
 
